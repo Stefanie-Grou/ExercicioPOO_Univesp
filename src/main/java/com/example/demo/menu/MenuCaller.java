@@ -1,7 +1,11 @@
 package com.example.demo.menu;
 
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Component;
+
 import java.util.Scanner;
 
+@Component
 public class MenuCaller implements Menu {
 
     private void printMenuOptions() {
@@ -17,28 +21,28 @@ public class MenuCaller implements Menu {
         printMenuOptions();
         Scanner sc = new Scanner(System.in);
         int option = sc.nextInt();
-        //aqui, não se deve aceitar algo fora das opções do menu
+        if (validateUserOptionEntry(option)) return;
         switch (option) {
             case 1:
                 votar();
+                break;
             case 2:
                 votarBranco();
+                break;
             case 3:
                 votarNulo();
+                break;
             case 4:
                 carregarListaDeCandidatos();
+                break;
             case 5:
                 finalizar();
         }
     }
 
+
     private boolean validateUserOptionEntry(int option) {
-        boolean isValidEntry = true;
-        if (option < 1 || option > 5) {
-            System.out.println("Esta opção é inválida. Escolha outra opção");
-            isValidEntry = false;
-        }
-        return isValidEntry;
+        return option < 1 || option > 5;
     }
 
     @Override
@@ -66,14 +70,15 @@ public class MenuCaller implements Menu {
 
     @Override
     public void finalizar() {
-
+        System.out.println("*** Finalizado ***");
+        System.exit(0);
     }
 
     private String mensagemParaVotosNaoContaveis(String tipoDeVoto) {
         return String.format("""
-                Confirma o voto %s?\\n
-                Digite 1 para 'Sim'\\n
-                Digite 2 para retornar\\n
+                Confirma o voto %s?
+                Digite 1 para 'Sim'
+                Digite 2 para retornar
                 """, tipoDeVoto);
     }
 }
